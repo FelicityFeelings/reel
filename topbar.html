@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Youtube / Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0f16;--panel:#141925;--line:#222a3b;--tx:#eef1f7;--mut:#8a94aa;--ac:#ffb02e;--on:#111;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#f4f6fa;--panel:#fff;--line:#dde2ec;--tx:#141824;--mut:#5b6478;color-scheme:light}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg)}
+body{display:flex;flex-direction:column;font-family:Sora,system-ui,sans-serif}
+nav{flex:none;height:40px;display:flex;align-items:center;gap:6px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{padding:6px 16px;border-radius:18px;color:var(--mut);text-decoration:none;font-weight:600;font-size:13px;transition:background .2s,color .2s}
+nav a:hover{background:var(--panel);color:var(--tx)}
+nav a.on{background:var(--ac);color:var(--on)}
+#view{flex:1;width:100%;border:0;background:var(--bg)}
+</style></head>
+<body>
+<nav>
+  <a id="yt" href="#yt">Youtube</a>
+  <a id="media" href="#media">Media</a>
+</nav>
+<iframe id="view" title="Content" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+<script>
+// The top bar stays put; clicking a button swaps what is shown in the embed below.
+var PAGES={yt:'/yt',media:'/media'};
+function show(){
+  var k=location.hash.slice(1);if(!PAGES[k])k='yt';
+  var f=document.getElementById('view');
+  if(f.getAttribute('src')!==PAGES[k])f.src=PAGES[k];
+  for(var id in PAGES)document.getElementById(id).classList.toggle('on',id===k);
+  document.title=(k==='yt'?'Youtube':'Media');
+}
+addEventListener('hashchange',show);show();
+</script>
+</body></html>
